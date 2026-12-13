@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VOLT KIOSK — arcade café & record bar, Rotterdam</title>
+<meta name="description" content="VOLT KIOSK: play loud, drink fresh. Arcade café and record bar in Rotterdam. Open till the sun comes up.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#fffbe8; --black:#111111; --yellow:#ffef3d; --pink:#ff5da2;
+  --cyan:#3de8e0; --lilac:#b48cff; --orange:#ff8a3d;
+  --ease-snap:cubic-bezier(.34,1.56,.64,1);
+  --t-fast:120ms; --t-base:250ms;
+  --disp:"Archivo Black",-apple-system,"Arial Black",sans-serif;
+  --mono:"Space Mono",ui-monospace,Menlo,monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{background:var(--paper);color:var(--black);font-family:var(--mono);font-weight:400;
+  line-height:1.55;overflow-x:hidden;-webkit-font-smoothing:antialiased;
+  background-image:radial-gradient(rgba(17,17,17,.10) 1.2px,transparent 1.2px);
+  background-size:22px 22px}
+::selection{background:var(--black);color:var(--yellow)}
+a{color:inherit;text-decoration:none}
+:focus{outline:none}
+:focus-visible{outline:3px solid var(--black);outline-offset:3px}
+html.no-motion *,html.no-motion *::before,html.no-motion *::after{animation-play-state:paused!important;transition-duration:1ms!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+/* ===== top marquee ===== */
+.marquee{background:var(--black);color:var(--yellow);overflow:hidden;padding:10px 0;border-bottom:3px solid var(--black)}
+.marquee-track{display:flex;width:max-content;gap:3rem;white-space:nowrap;animation:mq 18s linear infinite;font-size:.78rem;letter-spacing:.18em;font-weight:700}
+.marquee-track span{display:flex;align-items:center;gap:3rem}
+@keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+nav{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;
+  padding:14px clamp(16px,4vw,48px);background:var(--paper);border-bottom:3px solid var(--black)}
+.brand{font-family:var(--disp);font-size:1.25rem;letter-spacing:.02em;text-transform:uppercase;
+  background:var(--yellow);padding:6px 12px;border:3px solid var(--black);box-shadow:4px 4px 0 var(--black);
+  display:inline-block;transform:rotate(-1.5deg)}
+.nav-links{display:flex;gap:clamp(12px,2.2vw,28px);font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.nav-links a{padding:4px 2px;border-bottom:3px solid transparent;transition:border-color var(--t-fast)}
+.nav-links a:hover{border-color:var(--black)}
+@media (max-width:760px){.nav-links{display:none}}
+
+/* ===== hero ===== */
+.hero{position:relative;padding:clamp(60px,10vw,120px) clamp(16px,4vw,48px) clamp(50px,8vw,90px);overflow:hidden}
+.shape{position:absolute;border:3px solid var(--black)}
+.shape.s1{width:130px;height:130px;border-radius:50%;background:var(--cyan);top:9%;right:9%;box-shadow:6px 6px 0 var(--black);animation:wob 7s ease-in-out infinite alternate}
+.shape.s2{width:74px;height:74px;background:var(--pink);bottom:14%;left:6%;box-shadow:5px 5px 0 var(--black);transform:rotate(14deg);animation:wob 9s ease-in-out infinite alternate-reverse}
+@keyframes wob{from{transform:rotate(-6deg) translateY(0)}to{transform:rotate(8deg) translateY(-14px)}}
+.hero-inner{position:relative;max-width:1180px;margin:0 auto}
+.kicker{display:inline-block;background:var(--pink);color:var(--black);border:3px solid var(--black);
+  box-shadow:4px 4px 0 var(--black);padding:8px 16px;font-size:.72rem;font-weight:700;letter-spacing:.2em;
+  text-transform:uppercase;transform:rotate(-2deg);margin-bottom:26px}
+h1{font-family:var(--disp);text-transform:uppercase;line-height:.92;letter-spacing:.01em;
+  font-size:clamp(2.9rem,10.5vw,8.2rem);display:flex;flex-direction:column;gap:6px}
+h1 .w{display:flex;gap:18px;flex-wrap:wrap}
+h1 .word{display:inline-block;transform:translateY(40px) rotate(2deg);opacity:0;
+  transition:transform .7s var(--ease-snap),opacity .5s}
+body.loaded h1 .word{transform:none;opacity:1}
+h1 .word:nth-child(1){transition-delay:.15s}
+h1 .word:nth-child(2){transition-delay:.25s}
+h1 .word:nth-child(3){transition-delay:.35s}
+h1 .word:nth-child(4){transition-delay:.45s}
+h1 .c-yellow{color:var(--black);background:var(--yellow);padding:0 14px;border:3px solid var(--black);box-shadow:7px 7px 0 var(--black)}
+h1 .c-pink{color:var(--paper);background:var(--pink);padding:0 14px;border:3px solid var(--black);box-shadow:7px 7px 0 var(--black)}
+h1 .c-cyan{color:var(--black);background:var(--cyan);padding:0 14px;border:3px solid var(--black);box-shadow:7px 7px 0 var(--black)}
+h1 .plain{color:var(--black);-webkit-text-stroke:0}
+.hero-row{display:flex;align-items:flex-end;justify-content:space-between;gap:30px;margin-top:clamp(26px,4vw,44px);flex-wrap:wrap}
+.hero-blurb{max-width:26rem;font-size:.92rem;font-weight:700}
+.hero-blurb em{font-style:italic}
+.hero-ctas{display:flex;gap:16px;flex-wrap:wrap}
+.btn{font-family:var(--mono);font-weight:700;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;
+  padding:14px 24px;border:3px solid var(--black);box-shadow:5px 5px 0 var(--black);display:inline-block;
+  transition:transform var(--t-fast) var(--ease-snap),box-shadow var(--t-fast) var(--ease-snap);background:var(--paper)}
+.btn:hover{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--black)}
+.btn:active{transform:translate(5px,5px);box-shadow:0 0 0 var(--black)}
+.btn.primary{background:var(--yellow)}
+.btn.pink{background:var(--pink);color:var(--black)}
+/* spinning sticker */
+.sticker{position:absolute;top:clamp(8px,3vw,30px);left:clamp(4px,34vw,420px);width:120px;height:120px;
+  animation:spin 14s linear infinite}
+@media (max-width:900px){.sticker{display:none}}
+@keyframes spin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+/* click starburst */
+.burst{position:fixed;z-index:99;pointer-events:none;font-size:1.6rem;font-weight:700;
+  transform:translate(-50%,-50%) scale(.4) rotate(-20deg);color:var(--black);opacity:0}
+.burst.go{animation:pop .55s var(--ease-snap) forwards}
+@keyframes pop{
+  0%{transform:translate(-50%,-50%) scale(.4) rotate(-20deg);opacity:1}
+  70%{transform:translate(-50%,-60%) scale(1.25) rotate(10deg);opacity:1}
+  100%{transform:translate(-50%,-90%) scale(.8) rotate(24deg);opacity:0}}
+
+/* ===== tiles (menu / bento-brutalist) ===== */
+section{padding:clamp(56px,9vw,110px) clamp(16px,4vw,48px);max-width:1180px;margin:0 auto}
+.sec-head{display:flex;align-items:center;gap:16px;margin-bottom:clamp(26px,4vw,44px);flex-wrap:wrap}
+.sec-head h2{font-family:var(--disp);font-size:clamp(1.7rem,4.4vw,3rem);text-transform:uppercase;
+  background:var(--black);color:var(--paper);padding:6px 16px;transform:rotate(-1deg);display:inline-block;box-shadow:5px 5px 0 var(--pink)}
+.sec-head .rule{flex:1;height:3px;background:var(--black);min-width:60px}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,2.4vw,24px)}
+@media (max-width:860px){.tiles{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.tiles{grid-template-columns:1fr}}
+.tile{border:3px solid var(--black);box-shadow:6px 6px 0 var(--black);padding:clamp(18px,2.6vw,28px);
+  transition:transform var(--t-fast) var(--ease-snap),box-shadow var(--t-fast) var(--ease-snap);position:relative}
+.tile:hover{transform:translate(3px,3px);box-shadow:3px 3px 0 var(--black)}
+.tile h3{font-family:var(--disp);font-size:1.2rem;text-transform:uppercase;margin-bottom:10px}
+.tile p,.tile li{font-size:.82rem}
+.tile ul{list-style:none}
+.tile li{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:2px dashed rgba(17,17,17,.35)}
+.tile li:last-child{border-bottom:none}
+.tile li b{font-weight:700}
+.tile.t-yellow{background:var(--yellow)}
+.tile.t-pink{background:var(--pink)}
+.tile.t-cyan{background:var(--cyan)}
+.tile.t-lilac{background:var(--lilac)}
+.tile.t-paper{background:var(--paper)}
+.tag{position:absolute;top:-14px;right:14px;background:var(--black);color:var(--yellow);font-size:.6rem;
+  font-weight:700;letter-spacing:.16em;padding:5px 10px;border:3px solid var(--black);text-transform:uppercase;transform:rotate(2deg)}
+
+/* high scores */
+.scores{border:3px solid var(--black);box-shadow:7px 7px 0 var(--black);background:var(--paper);overflow:hidden}
+.scores table{width:100%;border-collapse:collapse}
+.scores th{background:var(--black);color:var(--paper);font-family:var(--mono);font-size:.66rem;letter-spacing:.2em;
+  text-transform:uppercase;text-align:left;padding:12px 16px}
+.scores td{padding:13px 16px;border-top:2px solid rgba(17,17,17,.2);font-size:.86rem}
+.scores tr{transition:background var(--t-fast)}
+.scores tbody tr:hover{background:var(--yellow)}
+.scores .rank{font-weight:700;width:70px}
+.scores .pts{text-align:right;font-weight:700}
+.scores td.g{color:var(--pink);font-weight:700}
+
+/* events rows */
+.event{display:flex;align-items:baseline;gap:clamp(12px,3vw,28px);padding:clamp(16px,2.4vw,24px) 8px;
+  border-bottom:3px solid var(--black);flex-wrap:wrap;transition:background var(--t-fast)}
+.event:first-of-type{border-top:3px solid var(--black)}
+.event:hover{background:var(--yellow)}
+.event .date{font-weight:700;font-size:.8rem;background:var(--black);color:var(--paper);padding:4px 10px;transform:rotate(-2deg);display:inline-block}
+.event h3{font-family:var(--disp);font-size:clamp(1.1rem,2.6vw,1.7rem);text-transform:uppercase;flex:1;min-width:200px}
+.event .who{font-size:.74rem;font-weight:700;color:var(--pink)}
+.event:hover h3{transform:translateX(6px)}
+.event h3{transition:transform var(--t-fast) var(--ease-snap)}
+
+.reveal{opacity:0;transform:translateY(30px) rotate(-1.5deg);transition:opacity .55s,transform .7s var(--ease-snap)}
+.reveal.in{opacity:1;transform:none}
+.reveal.d1{transition-delay:90ms}.reveal.d2{transition-delay:180ms}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}}
+
+/* ===== footer ===== */
+footer{background:var(--black);color:var(--paper);padding:clamp(60px,9vw,110px) clamp(16px,4vw,48px) 34px;
+  border-top:3px solid var(--black);position:relative}
+.foot-cta{font-family:var(--disp);font-size:clamp(2rem,6.4vw,4.6rem);text-transform:uppercase;line-height:.98;max-width:14ch}
+.foot-cta .hl{color:var(--yellow)}
+.foot-grid{margin-top:clamp(30px,5vw,56px);display:flex;flex-wrap:wrap;gap:clamp(24px,6vw,90px);justify-content:space-between}
+.foot-grid h4{font-size:.62rem;letter-spacing:.26em;text-transform:uppercase;color:var(--yellow);margin-bottom:12px}
+.foot-grid a,.foot-grid p{display:block;font-size:.86rem;padding:2px 0;color:rgba(255,251,232,.85)}
+.foot-grid a:hover{color:var(--yellow);text-decoration:underline}
+.legal{margin-top:56px;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;font-size:.62rem;
+  letter-spacing:.18em;text-transform:uppercase;color:rgba(255,251,232,.45)}
+</style>
+</head>
+<body>
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span>INSERT COIN ★ GET COFFEE ★ REPEAT ★ OPEN TILL THE SUN COMES UP ★<span style="width:3rem"></span></span>
+    <span>INSERT COIN ★ GET COFFEE ★ REPEAT ★ OPEN TILL THE SUN COMES UP ★<span style="width:3rem"></span></span>
+  </div>
+</div>
+
+<nav aria-label="Main">
+  <a class="brand" href="#top">VOLT KIOSK</a>
+  <div class="nav-links"><a href="#menu">Menu</a><a href="#scores">High scores</a><a href="#events">Events</a><a href="#contact">Find us</a></div>
+  <a class="btn primary" href="#contact" style="padding:10px 16px;font-size:.7rem">Book a table</a>
+</nav>
+
+<header class="hero" id="top">
+  <span class="shape s1" aria-hidden="true"></span>
+  <span class="shape s2" aria-hidden="true"></span>
+  <svg class="sticker" viewBox="0 0 120 120" aria-hidden="true">
+    <circle cx="60" cy="60" r="56" fill="#ffef3d" stroke="#111" stroke-width="3"/>
+    <circle cx="60" cy="60" r="44" fill="none" stroke="#111" stroke-width="2" stroke-dasharray="4 4"/>
+    <path id="stkr" d="M60,18 a42,42 0 1,1 -0.01,0" fill="none"/>
+    <text style="font:700 12.5px 'Space Mono',monospace;letter-spacing:3px" fill="#111">
+      <textPath href="#stkr">★ OPEN 24/7 ★ EST. 2019 ★ ROTTERDAM ★</textPath>
+    </text>
+    <text x="60" y="67" text-anchor="middle" style="font:26px 'Archivo Black',sans-serif" fill="#111">24/7</text>
+  </svg>
+  <div class="hero-inner">
+    <p class="kicker">Arcade café &amp; record bar — Witte de Withstraat</p>
+    <h1 aria-label="Play loud. Drink fresh.">
+      <span class="w"><span class="word c-yellow">Play</span><span class="word plain">loud.</span></span>
+      <span class="w"><span class="word c-pink">Drink</span><span class="word plain">fresh.</span></span>
+      <span class="w"><span class="word c-cyan">Shoot</span><span class="word plain">your shot.</span></span>
+    </h1>
+    <div class="hero-row">
+      <p class="hero-blurb">Thirty-two cabinets from 1981 to 1999, all on free play with a day pass. Serious espresso. A wall of 4,000 records. <em>No phones at the bar — the high score table is right there.</em></p>
+      <div class="hero-ctas">
+        <a class="btn primary" href="#menu">Day pass € 12</a>
+        <a class="btn pink" href="#events">Tonight: synth-punk</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="menu">
+  <div class="sec-head reveal"><h2>The menu</h2><span class="rule" aria-hidden="true"></span></div>
+  <div class="tiles">
+    <div class="tile t-yellow reveal">
+      <h3>Coffee</h3>
+      <ul>
+        <li><span>Flat white</span><b>€ 3.20</b></li>
+        <li><span>Batch brew</span><b>€ 2.40</b></li>
+        <li><span>Espresso tonic</span><b>€ 4.10</b></li>
+        <li><span>Bottomless (2 h)</span><b>€ 7.50</b></li>
+      </ul>
+    </div>
+    <div class="tile t-pink reveal d1">
+      <span class="tag">Free play</span>
+      <h3>Cabinets</h3>
+      <ul>
+        <li><span>Ms. Pac-Man ’81</span><b>P1</b></li>
+        <li><span>Galaga ’88</span><b>P4</b></li>
+        <li><span>OutRun ’86</span><b>P7</b></li>
+        <li><span>Metal Slug ’96</span><b>P2</b></li>
+      </ul>
+    </div>
+    <div class="tile t-cyan reveal d2">
+      <h3>Records</h3>
+      <ul>
+        <li><span>Crates on floor</span><b>4,000</b></li>
+        <li><span>New pressings</span><b>weekly</b></li>
+        <li><span>Listen-before-buy</span><b>always</b></li>
+        <li><span>Trade-in</span><b>Sundays</b></li>
+      </ul>
+    </div>
+    <div class="tile t-lilac reveal">
+      <h3>Snacks</h3>
+      <ul>
+        <li><span>Bitterballen ×8</span><b>€ 5.50</b></li>
+        <li><span>Grilled cheese</span><b>€ 6.00</b></li>
+        <li><span>Slush — blue</span><b>€ 3.00</b></li>
+        <li><span>Slush — radioactive</span><b>€ 3.00</b></li>
+      </ul>
+    </div>
+    <div class="tile t-paper reveal d1">
+      <span class="tag">House rules</span>
+      <h3>Rules</h3>
+      <ul>
+        <li><span>Loser buys espresso</span><b>№1</b></li>
+        <li><span>Winner picks record</span><b>№2</b></li>
+        <li><span>Tilt = shame</span><b>№3</b></li>
+      </ul>
+    </div>
+    <div class="tile t-yellow reveal d2">
+      <h3>Passes</h3>
+      <ul>
+        <li><span>Day pass</span><b>€ 12</b></li>
+        <li><span>Night owl (after 22:00)</span><b>€ 9</b></li>
+        <li><span>Monthly unlimited</span><b>€ 39</b></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="scores">
+  <div class="sec-head reveal"><h2>This week’s top 8</h2><span class="rule" aria-hidden="true"></span></div>
+  <div class="scores reveal d1">
+    <table>
+      <thead><tr><th>Rank</th><th>Player</th><th>Cabinet</th><th>Score</th></tr></thead>
+      <tbody>
+        <tr><td class="rank">01</td><td>DRØNE_99</td><td class="g">Galaga ’88</td><td class="pts">1,204,530</td></tr>
+        <tr><td class="rank">02</td><td>MOTHRA</td><td class="g">Ms. Pac-Man ’81</td><td class="pts">861,200</td></tr>
+        <tr><td class="rank">03</td><td>JOOP!</td><td class="g">OutRun ’86</td><td class="pts">744,015</td></tr>
+        <tr><td class="rank">04</td><td>voltslut</td><td class="g">Metal Slug ’96</td><td class="pts">690,780</td></tr>
+        <tr><td class="rank">05</td><td>K. tanaka (guest)</td><td class="g">Ms. Pac-Man ’81</td><td class="pts">652,110</td></tr>
+        <tr><td class="rank">06</td><td>BIKE.COP</td><td class="g">OutRun ’86</td><td class="pts">512,004</td></tr>
+        <tr><td class="rank">07</td><td>maud_</td><td class="g">Galaga ’88</td><td class="pts">498,442</td></tr>
+        <tr><td class="rank">08</td><td>U (unsigned)</td><td class="g">Metal Slug ’96</td><td class="pts">401,000</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="events">
+  <div class="sec-head reveal"><h2>Coming up</h2><span class="rule" aria-hidden="true"></span></div>
+  <div class="event reveal">
+    <span class="date">FRI 18.12</span>
+    <h3>Synth-punk night</h3>
+    <span class="who">Live: Kassetta + DJ Batterij</span>
+  </div>
+  <div class="event reveal d1">
+    <span class="date">SAT 19.12</span>
+    <h3>OutRun grand prix</h3>
+    <span class="who">Bracket of 32 · winner takes the golden coin</span>
+  </div>
+  <div class="event reveal d2">
+    <span class="date">SUN 20.12</span>
+    <h3>Record fair &amp; trade day</h3>
+    <span class="who">Bring crates, leave with crates</span>
+  </div>
+  <div class="event reveal">
+    <span class="date">WED 23.12</span>
+    <h3>Silent disco… but the arcade</h3>
+    <span class="who">Headphones on, cabinets free play all night</span>
+  </div>
+</section>
+
+<footer id="contact">
+  <p class="foot-cta">See you <span class="hl">after dark.</span></p>
+  <div class="foot-grid">
+    <div><h4>Find us</h4><p>Witte de Withstraat 44B, Rotterdam</p><p>Open 07:00 — “late”</p></div>
+    <div><h4>Yell at us</h4><a href="mailto:hello@voltkiosk.nl">hello@voltkiosk.nl</a><a href="mailto:gigs@voltkiosk.nl">gigs@voltkiosk.nl</a></div>
+    <div><h4>Socials</h4><a href="#top">Instagram — @voltkiosk</a><a href="#top">Discord</a><a href="#top">Newsletter</a></div>
+  </div>
+  <div class="legal">
+    <span>© 2026 VOLT KIOSK BV</span>
+    <span>Click anywhere — we made a sound for that</span>
+    <span>Experiment 06 — neo-brutalist</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  requestAnimationFrame(function(){requestAnimationFrame(function(){
+    document.body.classList.add('loaded');
+  });});
+
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}});
+  },{threshold:.12,rootMargin:'0px 0px -5% 0px'});
+  document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
+
+  /* click starburst — a small reward everywhere (skipped for reduced motion) */
+  var glyphs=['✶','★','✦','⚡'];
+  if(!reduce){
+    addEventListener('pointerdown',function(e){
+      var s=document.createElement('span');
+      s.className='burst';
+      s.textContent=glyphs[Math.floor(Math.random()*glyphs.length)];
+      s.style.left=e.clientX+'px'; s.style.top=e.clientY+'px';
+      s.style.color=Math.random()<.5?'#ff5da2':'#111111';
+      document.body.appendChild(s);
+      requestAnimationFrame(function(){requestAnimationFrame(function(){s.classList.add('go')})});
+      setTimeout(function(){s.remove()},650);
+    });
+  }
+})();
+</script>
+</body>
+</html>

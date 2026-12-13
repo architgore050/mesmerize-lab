@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MERIDIAN — Observatory-grade telescopes since 1911</title>
+<meta name="description" content="MERIDIAN machines observatory-grade refractor telescopes by hand. Four generations, one workshop, first light every night.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Inter:wght@300;400;500&family=IBM+Plex+Mono:wght@300;400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --night:#070a12; --night-2:#0b101c; --ink:#ece5d6; --ink-dim:rgba(236,229,214,.62);
+  --ink-faint:rgba(236,229,214,.34); --brass:#c9a35c; --brass-hi:#e6c98c;
+  --starlight:#aebbd4; --line:rgba(236,229,214,.14);
+  --ease-out:cubic-bezier(.16,1,.3,1);
+  --t-fast:150ms; --t-base:400ms; --t-slow:900ms;
+  --serif:"Marcellus","Times New Roman",serif;
+  --sans:"Inter",-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{background:var(--night);color:var(--ink);font-family:var(--sans);font-weight:300;
+  line-height:1.65;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+::selection{background:var(--brass);color:var(--night)}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:1px solid var(--brass);outline-offset:3px}
+html.no-motion *,html.no-motion *::before,html.no-motion *::after{animation-play-state:paused!important;transition-duration:1ms!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+/* progress hairline */
+.progress{position:fixed;top:0;left:0;height:2px;width:0;z-index:60;
+  background:linear-gradient(90deg,var(--brass),var(--brass-hi));box-shadow:0 0 12px rgba(201,163,92,.6)}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;
+  padding:clamp(14px,2vw,20px) clamp(18px,4vw,52px);
+  background:linear-gradient(to bottom,rgba(7,10,18,.9),rgba(7,10,18,.4) 75%,transparent);
+  opacity:0;transition:opacity 1s var(--ease-out) 1s}
+body.loaded nav{opacity:1}
+.brand{font-family:var(--serif);font-size:1.1rem;letter-spacing:.44em;text-transform:uppercase}
+.brand small{color:var(--brass)}
+.nav-links{display:flex;gap:clamp(14px,2.4vw,32px);font-family:var(--mono);font-size:.64rem;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-dim)}
+.nav-links a:hover{color:var(--brass-hi)}
+@media (max-width:760px){.nav-links{display:none}}
+
+/* ===== hero ===== */
+.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;
+  position:relative;padding:110px clamp(18px,5vw,60px) 80px;overflow:hidden}
+.stars{position:absolute;inset:0;pointer-events:none;
+  background-image:
+    radial-gradient(1px 1px at 9% 19%,rgba(174,187,212,.9),transparent 60%),
+    radial-gradient(1.5px 1.5px at 22% 64%,rgba(236,229,214,.8),transparent 60%),
+    radial-gradient(1px 1px at 31% 12%,rgba(174,187,212,.7),transparent 60%),
+    radial-gradient(1px 1px at 44% 40%,rgba(236,229,214,.6),transparent 60%),
+    radial-gradient(2px 2px at 58% 22%,rgba(230,201,140,.8),transparent 60%),
+    radial-gradient(1px 1px at 67% 58%,rgba(174,187,212,.8),transparent 60%),
+    radial-gradient(1px 1px at 76% 16%,rgba(236,229,214,.7),transparent 60%),
+    radial-gradient(1.5px 1.5px at 84% 44%,rgba(174,187,212,.9),transparent 60%),
+    radial-gradient(1px 1px at 92% 70%,rgba(236,229,214,.6),transparent 60%),
+    radial-gradient(1px 1px at 15% 84%,rgba(174,187,212,.5),transparent 60%),
+    radial-gradient(1px 1px at 52% 78%,rgba(174,187,212,.6),transparent 60%),
+    radial-gradient(1.5px 1.5px at 69% 88%,rgba(236,229,214,.7),transparent 60%);
+  animation:twinkle 6s ease-in-out infinite alternate}
+@keyframes twinkle{from{opacity:.65}to{opacity:1}}
+.hero-eyebrow{font-family:var(--mono);font-size:.62rem;letter-spacing:.5em;text-transform:uppercase;color:var(--brass);
+  opacity:0;transition:opacity 1.2s var(--ease-out) .7s}
+body.loaded .hero-eyebrow{opacity:1}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(3rem,11vw,9rem);letter-spacing:.3em;text-transform:uppercase;
+  margin:18px 0 10px;padding-left:.3em; /* balance tracking */
+  opacity:0;transform:translateY(16px);transition:opacity 1.4s var(--ease-out) .85s,transform 1.4s var(--ease-out) .85s}
+body.loaded h1{opacity:1;transform:none}
+h1 .thin{color:transparent;-webkit-text-stroke:1px rgba(201,163,92,.65)}
+.hero-sub{max-width:32rem;color:var(--ink-dim);font-size:.98rem;
+  opacity:0;transition:opacity 1.2s var(--ease-out) 1.5s}
+body.loaded .hero-sub{opacity:1}
+.hero-cta{margin-top:36px;display:flex;gap:14px;flex-wrap:wrap;justify-content:center;
+  opacity:0;transition:opacity 1.2s var(--ease-out) 1.7s}
+body.loaded .hero-cta{opacity:1}
+.btn{font-family:var(--mono);font-size:.66rem;letter-spacing:.26em;text-transform:uppercase;
+  padding:14px 28px;border-radius:3px;border:1px solid var(--brass);color:var(--brass-hi);
+  transition:background var(--t-base) var(--ease-out),color var(--t-base)}
+.btn:hover{background:var(--brass);color:var(--night)}
+.btn.ghost{border-color:var(--line);color:var(--ink-dim)}
+.btn.ghost:hover{background:none;border-color:var(--ink-dim);color:var(--ink)}
+.scroll-cue{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);
+  font-family:var(--mono);font-size:.58rem;letter-spacing:.4em;text-transform:uppercase;color:var(--ink-faint);
+  opacity:0;transition:opacity 1s var(--ease-out) 2s}
+body.loaded .scroll-cue{opacity:1}
+.scroll-cue::after{content:"";display:block;width:1px;height:32px;margin:10px auto 0;background:linear-gradient(var(--brass),transparent)}
+
+/* ===== the pinned assembly scene ===== */
+.assembly-wrap{position:relative}
+/* JS adds .live -> tall wrapper + sticky viewport; base layout is the static story */
+.assembly-wrap.live{height:420vh}
+.assembly{display:grid;grid-template-columns:280px 1fr;gap:clamp(20px,4vw,60px);align-items:center;
+  padding:clamp(70px,9vw,110px) clamp(18px,5vw,72px);max-width:1240px;margin:0 auto}
+.assembly-wrap.live .assembly{position:sticky;top:0;height:100svh;min-height:560px;align-items:center;padding-block:80px;max-width:none}
+@media (max-width:900px){
+  .assembly{grid-template-columns:1fr;gap:10px}
+  .assembly-wrap.live .assembly{height:100svh;padding-top:96px}
+}
+.chapters{display:flex;flex-direction:column;gap:clamp(14px,2.4vh,26px)}
+@media (max-width:900px){.chapters{flex-direction:row;flex-wrap:wrap;gap:12px 22px}}
+.chapter{font-family:var(--mono);font-size:.64rem;letter-spacing:.24em;text-transform:uppercase;color:var(--ink-faint);
+  display:flex;gap:12px;align-items:baseline;transition:color var(--t-base)}
+.chapter .dot{width:22px;height:1px;background:var(--ink-faint);display:inline-block;transition:background var(--t-base),width var(--t-base)}
+.chapter.on{color:var(--brass-hi)}
+.chapter.on .dot{background:var(--brass);width:36px}
+.assembly-stage{position:relative}
+.assembly-stage svg{width:100%;max-width:640px;height:auto;margin:0 auto;display:block}
+/* SVG part states (driven by .s1..s4 classes; transitions both directions) */
+.assembly .tube,.assembly .lens,.assembly .mount,.assembly .beam,.assembly .deepsky{transition:opacity var(--t-slow) var(--ease-out),transform var(--t-slow) var(--ease-out)}
+.assembly .tube{opacity:0;transform:translateY(26px)}
+.assembly .mount{opacity:0;transform:translateY(26px)}
+.assembly .lens circle{stroke-dasharray:var(--len);stroke-dashoffset:var(--len);transition:stroke-dashoffset 1.4s var(--ease-out),opacity var(--t-slow)}
+.assembly .lens{opacity:0}
+.assembly .beam{opacity:0}
+.assembly .deepsky{opacity:0}
+.assembly.s1 .tube{opacity:1;transform:none}
+.assembly.s2 .tube,.assembly.s2 .mount{opacity:1;transform:none}
+.assembly.s2 .lens{opacity:1}
+.assembly.s2 .lens circle{stroke-dashoffset:0}
+.assembly.s3 .tube,.assembly.s3 .mount,.assembly.s3 .lens{opacity:1;transform:none}
+.assembly.s3 .lens circle{stroke-dashoffset:0}
+.assembly.s4 .tube,.assembly.s4 .mount,.assembly.s4 .lens{opacity:1;transform:none}
+.assembly.s4 .lens circle{stroke-dashoffset:0}
+.assembly.s4 .beam{opacity:.85}
+.assembly.s4 .deepsky{opacity:1}
+/* captions pinned to stage */
+.stage-caption{position:absolute;left:0;bottom:4%;font-family:var(--mono);font-size:.62rem;letter-spacing:.3em;
+  text-transform:uppercase;color:var(--ink-faint);opacity:0;transform:translateY(8px);transition:opacity var(--t-slow),transform var(--t-slow) var(--ease-out)}
+.stage-caption.on{opacity:1;transform:none}
+@media (max-width:900px){.stage-caption{position:static;margin-top:6px}}
+/* static (no-JS / reduced-motion) story: everything visible */
+.assembly-wrap:not(.live) .tube,.assembly-wrap:not(.live) .mount,.assembly-wrap:not(.live) .lens{opacity:1;transform:none}
+.assembly-wrap:not(.live) .lens circle{stroke-dashoffset:0}
+.assembly-wrap:not(.live) .beam{opacity:.85}
+.assembly-wrap:not(.live) .deepsky{opacity:1}
+.assembly-wrap:not(.live) .stage-caption{display:none}
+
+/* ===== craft stats ===== */
+.craft{padding:clamp(80px,11vw,150px) clamp(18px,5vw,72px);max-width:1240px;margin:0 auto}
+.craft h2{font-family:var(--serif);font-weight:400;font-size:clamp(1.9rem,4.4vw,3.4rem);line-height:1.15;max-width:24ch}
+.craft .lede{color:var(--ink-dim);max-width:38rem;margin-top:16px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);
+  border-radius:4px;overflow:hidden;margin-top:clamp(34px,5vw,60px)}
+@media (max-width:900px){.stats{grid-template-columns:repeat(2,1fr)}}
+.stat{background:var(--night-2);padding:clamp(20px,3vw,34px)}
+.stat .v{font-family:var(--serif);font-size:clamp(1.8rem,3.6vw,2.8rem);color:var(--brass-hi)}
+.stat .v small{font-size:.55em;color:var(--brass)}
+.stat .k{font-family:var(--mono);font-size:.58rem;letter-spacing:.26em;text-transform:uppercase;color:var(--ink-faint);margin-top:8px}
+
+/* ===== instruments ===== */
+.instruments{max-width:1240px;margin:0 auto;padding:0 clamp(18px,5vw,72px) clamp(80px,11vw,150px)}
+.inst{display:grid;grid-template-columns:1fr auto;gap:6px 24px;align-items:baseline;
+  padding:clamp(20px,3vw,32px) 4px;border-top:1px solid var(--line);transition:background var(--t-base)}
+.inst:last-child{border-bottom:1px solid var(--line)}
+.inst:hover{background:rgba(201,163,92,.04)}
+.inst h3{font-family:var(--serif);font-weight:400;font-size:clamp(1.5rem,3.2vw,2.4rem)}
+.inst:hover h3{color:var(--brass-hi)}
+.inst .desc{grid-column:1/-1;color:var(--ink-dim);font-size:.88rem;max-width:44rem}
+.inst .price{font-family:var(--mono);font-size:.8rem;color:var(--brass)}
+.inst .ap{grid-column:1/-1;font-family:var(--mono);font-size:.6rem;letter-spacing:.26em;text-transform:uppercase;color:var(--ink-faint)}
+
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .9s var(--ease-out),transform .9s var(--ease-out)}
+.reveal.in{opacity:1;transform:none}
+.reveal.d1{transition-delay:90ms}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}}
+
+footer{border-top:1px solid var(--line);background:var(--night-2);padding:clamp(60px,9vw,110px) clamp(18px,5vw,72px) 36px}
+.foot-cta{font-family:var(--serif);font-size:clamp(1.9rem,5vw,3.8rem);line-height:1.15;max-width:20ch}
+.foot-cta em{color:var(--brass);font-style:normal}
+.foot-grid{margin-top:clamp(30px,5vw,60px);display:flex;flex-wrap:wrap;gap:clamp(24px,6vw,90px);justify-content:space-between}
+.foot-grid h4{font-family:var(--mono);font-size:.58rem;letter-spacing:.32em;text-transform:uppercase;color:var(--ink-faint);margin-bottom:12px;font-weight:400}
+.foot-grid a,.foot-grid p{display:block;color:var(--ink-dim);font-size:.86rem;padding:2px 0}
+.foot-grid a:hover{color:var(--brass-hi)}
+.legal{margin-top:56px;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;
+  font-family:var(--mono);font-size:.56rem;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-faint)}
+</style>
+</head>
+<body>
+<div class="progress" aria-hidden="true"></div>
+
+<nav aria-label="Main">
+  <a class="brand" href="#top">MERIDIAN<small> ·</small> Instruments</a>
+  <div class="nav-links"><a href="#assembly">The assembly</a><a href="#craft">The workshop</a><a href="#instruments">Instruments</a><a href="#contact">Observatory nights</a></div>
+</nav>
+
+<main id="top">
+  <header class="hero">
+    <div class="stars" aria-hidden="true"></div>
+    <p class="hero-eyebrow">Est. 1911 — Utrecht, the Netherlands</p>
+    <h1>MERI<span class="thin">DIAN</span></h1>
+    <p class="hero-sub">Observatory-grade refractor telescopes, machined by hand from brass, glass and patience. Four generations, one workshop, first light every clear night.</p>
+    <div class="hero-cta">
+      <a class="btn" href="#assembly">Watch it come together</a>
+      <a class="btn ghost" href="#instruments">The instruments</a>
+    </div>
+    <p class="scroll-cue">Scroll — the instrument assembles beneath your thumb</p>
+  </header>
+
+  <!-- pinned scroll story -->
+  <div class="assembly-wrap" id="assemblyWrap">
+    <section class="assembly" id="assembly" aria-label="How a Meridian telescope is assembled">
+      <div class="chapters" id="chapters" aria-hidden="true">
+        <span class="chapter"><span class="dot"></span>01 — The tube</span>
+        <span class="chapter"><span class="dot"></span>02 — The optics</span>
+        <span class="chapter"><span class="dot"></span>03 — The mount</span>
+        <span class="chapter"><span class="dot"></span>04 — First light</span>
+      </div>
+      <div class="assembly-stage">
+        <svg id="sceneSvg" viewBox="0 0 760 480" role="img" aria-label="A brass refractor telescope assembling in stages under the night sky">
+          <defs>
+            <linearGradient id="beamGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#e6c98c" stop-opacity=".55"/>
+              <stop offset="1" stop-color="#e6c98c" stop-opacity="0"/>
+            </linearGradient>
+            <radialGradient id="nebula" cx=".5" cy=".5" r=".5">
+              <stop offset="0" stop-color="#8fa5d8" stop-opacity=".5"/>
+              <stop offset="1" stop-color="#8fa5d8" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <!-- deep sky (stage 4) -->
+          <g class="deepsky">
+            <circle cx="600" cy="96" r="52" fill="url(#nebula)"/>
+            <circle cx="600" cy="96" r="3" fill="#ece5d6"/>
+            <circle cx="128" cy="70" r="1.4" fill="#aebbd4"/>
+            <circle cx="212" cy="130" r="1" fill="#aebbd4"/>
+            <circle cx="676" cy="190" r="1.2" fill="#aebbd4"/>
+            <circle cx="96" cy="210" r="1" fill="#aebbd4"/>
+            <circle cx="530" cy="40" r="1.1" fill="#aebbd4"/>
+          </g>
+          <!-- light beam through the lens (stage 4) -->
+          <polygon class="beam" points="508,150 640,20 700,20 528,170" fill="url(#beamGrad)"/>
+          <!-- mount (stage 3) -->
+          <g class="mount" stroke="#c9a35c" stroke-width="3" fill="none" stroke-linecap="round">
+            <line x1="380" y1="300" x2="300" y2="440"/>
+            <line x1="380" y1="300" x2="460" y2="440"/>
+            <line x1="380" y1="300" x2="380" y2="452"/>
+            <circle cx="380" cy="296" r="10" fill="#0b101c"/>
+            <circle cx="380" cy="296" r="4" fill="#c9a35c"/>
+          </g>
+          <!-- tube (stage 1) -->
+          <g class="tube" transform="rotate(38 380 290)">
+            <rect x="290" y="272" width="230" height="36" rx="18" fill="#0b101c" stroke="#c9a35c" stroke-width="3"/>
+            <rect x="258" y="268" width="30" height="44" rx="6" fill="#0b101c" stroke="#c9a35c" stroke-width="2.5"/>
+            <line x1="318" y1="272" x2="318" y2="308" stroke="#c9a35c" stroke-width="1.6" opacity=".7"/>
+            <line x1="352" y1="272" x2="352" y2="308" stroke="#c9a35c" stroke-width="1.6" opacity=".7"/>
+            <line x1="386" y1="272" x2="386" y2="308" stroke="#c9a35c" stroke-width="1.6" opacity=".7"/>
+          </g>
+          <!-- optics (stage 2): concentric lens elements, stroke-drawn -->
+          <g class="lens" fill="none" stroke="#e6c98c" stroke-width="2.5" stroke-linecap="round">
+            <circle cx="524" cy="160" r="34"/>
+            <circle cx="524" cy="160" r="22" stroke-width="1.8" opacity=".85"/>
+            <circle cx="524" cy="160" r="11" stroke-width="1.5" opacity=".7"/>
+          </g>
+          <text x="24" y="464" font-family="IBM Plex Mono, monospace" font-size="11" letter-spacing="3" fill="rgba(236,229,214,.34)">MERIDIAN No. 114 — ASSEMBLY DRAWING</text>
+        </svg>
+        <p class="stage-caption" id="stageCaption" aria-hidden="true">Stage 01 — the tube</p>
+      </div>
+    </section>
+  </div>
+
+  <section class="craft" id="craft">
+    <p style="font-family:var(--mono);font-size:.62rem;letter-spacing:.44em;text-transform:uppercase;color:var(--ink-faint);margin-bottom:18px" class="reveal">The workshop</p>
+    <h2 class="reveal d1">Every instrument is one person’s work, start to starlight.</h2>
+    <p class="lede reveal d1">A Meridian is built by a single maker, whose initials are engraved under the finderscope. When you write to us, they answer. When you visit, they adjust your mount themselves — usually while arguing about seeing conditions.</p>
+    <div class="stats">
+      <div class="stat reveal"><p class="v">1911</p><p class="k">Founded, unchanged address</p></div>
+      <div class="stat reveal d1"><p class="v">412<small> hrs</small></p><p class="k">Hand-finishing per instrument</p></div>
+      <div class="stat reveal d2"><p class="v">0.1<small> µm</small></p><p class="k">Optical figure tolerance</p></div>
+      <div class="stat reveal"><p class="v">94<small> years</small></p><p class="k">Average service life before re-figuring</p></div>
+    </div>
+  </section>
+
+  <section class="instruments" id="instruments">
+    <div class="inst reveal">
+      <h3>No. 114 — “Utrecht”</h3>
+      <span class="price">€ 8,900</span>
+      <p class="ap">Aperture 114 mm · f/9 doublet · brass tube, ebony accents</p>
+      <p class="desc">The house instrument — our most-made telescope since 1954. Planets as small as a coin, the Moon as if from low orbit, and a mount you will inherit.</p>
+    </div>
+    <div class="inst reveal d1">
+      <h3>No. 160 — “Zwarte Jan”</h3>
+      <span class="price">€ 16,400</span>
+      <p class="ap">Aperture 160 mm · f/11 triplet · oil-spaced, hand-figured</p>
+      <p class="desc">For serious double-star and lunar work. Two years on the waiting list; the third maker builds only four per year.</p>
+    </div>
+    <div class="inst reveal d2">
+      <h3>No. 90 — “Wanderer”</h3>
+      <span class="price">€ 5,700</span>
+      <p class="ap">Aperture 90 mm · f/7 travel refractor · folding mount, felt case</p>
+      <p class="desc">The one that goes where you go. Fits a bicycle pannier; has watched eclipses from eleven countries and one fishing trawler.</p>
+    </div>
+  </section>
+</main>
+
+<footer id="contact">
+  <p class="foot-cta">Book a night at our <em>observatory.</em></p>
+  <div class="foot-grid">
+    <div><h4>Visit</h4><p>Werkspoortkast 3, Utrecht</p><p>Public nights — Fri, clear skies only</p></div>
+    <div><h4>Write</h4><a href="mailto:atelier@meridian-instruments.nl">atelier@meridian-instruments.nl</a></div>
+    <div><h4>Waiting list</h4><a href="mailto:list@meridian-instruments.nl">list@meridian-instruments.nl</a><p>Current wait: 14 months</p></div>
+  </div>
+  <div class="legal">
+    <span>© 2026 Meridian Instruments BV</span>
+    <span>Machined by hand, aimed at forever</span>
+    <span>Experiment 05 — scroll story</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  requestAnimationFrame(function(){requestAnimationFrame(function(){
+    document.body.classList.add('loaded');
+  });});
+
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}});
+  },{threshold:.15,rootMargin:'0px 0px -6% 0px'});
+  document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
+
+  /* progress hairline (CSS scroll() when available; JS fallback below) */
+  var bar=document.querySelector('.progress');
+
+  /* ===== the scroll story: scroll position is the timeline ===== */
+  var wrap=document.getElementById('assemblyWrap');
+  var scene=document.getElementById('assembly');
+  var chapters=[].slice.call(document.querySelectorAll('.chapter'));
+  var caption=document.getElementById('stageCaption');
+  var names=['Stage 01 — the tube','Stage 02 — the optics','Stage 03 — the mount','Stage 04 — first light'];
+
+  /* precompute lens circle lengths so the stroke-draw is exact */
+  document.querySelectorAll('.assembly .lens circle').forEach(function(c){
+    var len=2*Math.PI*+c.getAttribute('r');
+    c.style.setProperty('--len',len);
+  });
+
+  var active=-1;
+  function setStage(i){
+    if(i===active)return;
+    active=i;
+    scene.className='assembly s'+(i+1); /* s1..s4 */
+    chapters.forEach(function(c,ci){c.classList.toggle('on',ci===i)});
+    caption.textContent=names[i];
+    caption.classList.add('on');
+  }
+
+  var reduced=reduce;
+  if(!reduced){
+    wrap.classList.add('live');
+    var raf=null,cur=0;
+    function update(){
+      raf=null;
+      var r=wrap.getBoundingClientRect();
+      var vh=innerHeight;
+      var total=r.height-vh;
+      var p=Math.min(1,Math.max(0,-r.top/total));
+      var stage=Math.min(3,Math.floor(p*4));
+      setStage(stage);
+      /* progress bar */
+      var doc=document.documentElement;
+      var sp=scrollY/(doc.scrollHeight-vh);
+      bar.style.width=(sp*100)+'%';
+    }
+    addEventListener('scroll',function(){if(raf==null)raf=requestAnimationFrame(update)},{passive:true});
+    addEventListener('resize',update);
+    update();
+  } else {
+    /* reduced motion: static full drawing + all chapters lit + plain progress fill */
+    document.querySelectorAll('.chapter').forEach(function(c){c.classList.add('on')});
+    caption.classList.add('on');
+    var doc=document.documentElement;
+    bar.style.width=(scrollY/(doc.scrollHeight-vh)*100)+'%';
+    addEventListener('scroll',function(){
+      bar.style.width=(scrollY/(doc.scrollHeight-vh)*100)+'%';
+    },{passive:true});
+  }
+})();
+</script>
+</body>
+</html>
